@@ -26,12 +26,22 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      # The same key every build, so a newer APK installs over the old one
-      # without losing anything.
+      # A key kept in the SIGNING_KEYSTORE_B64 secret (base64 of a PKCS12 keystore,
+      # alias androiddebugkey, password android) signs every build the same way,
+      # so a newer APK installs over the old one. Without the secret a new key is
+      # made for this build only.
       - name: Signing key
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
         run: |
           mkdir -p ~/.android
-          cp app/export-signing.keystore ~/.android/debug.keystore
+          if [ -n "$SIGNING_KEYSTORE_B64" ]; then
+            echo "$SIGNING_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+          else
+            keytool -genkeypair -keystore ~/.android/debug.keystore -storetype PKCS12 \
+              -storepass android -keypass android -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Blazify Export, C=BR"
+          fi
 
       - name: Build APK
         env:
