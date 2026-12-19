@@ -47,7 +47,16 @@ jobs:
         env:
           BLAZIFY_APPLICATION_ID: com.blazify.music.export
           BLAZIFY_APP_NAME: Blazify Export
-        run: ./gradlew :app:assembleIzzyRelease --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleIzzyRelease --stacktrace 2>&1 | tee build.log
+
+      # Puts the compiler errors in an annotation, readable without the full log.
+      - name: Report build errors
+        if: failure()
+        run: |
+          msg=$(grep -E "^e: |What went wrong|error:|\* What went wrong" -A2 build.log | head -60 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=Build errors::${msg}"
 
       - name: Rename APK
         run: |

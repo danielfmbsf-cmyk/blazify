@@ -316,6 +316,12 @@
             </intent-filter>
         </service>
 
+        <!-- Saves downloaded songs to Music/Blazify in the background -->
+        <service
+            android:name=".playback.SongExportService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
         <!-- Restarts downloads that were waiting for Wi-Fi once it is available, even
              when the app is not open. -->
         <service

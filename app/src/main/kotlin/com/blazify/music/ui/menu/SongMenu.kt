@@ -141,7 +141,6 @@ fun SongMenu(
     // the Cached list's ViewModel here instead started that list's work on whatever screen the
     // menu was opened from, and it kept running there after the menu closed.
     val playerCache = LocalDownloadUtil.current.playerCache
-    val downloadUtilForExport = LocalDownloadUtil.current
 
     val rotationAnimation by animateFloatAsState(
         targetValue = refetchIconDegree,
@@ -791,7 +790,9 @@ fun SongMenu(
                                 },
                                 onClick = {
                                     onDismiss()
-                                    SongExporter.exportSong(context, downloadUtilForExport, song)
+                                    if (SongExporter.enqueue(context, listOf(song)) > 0) {
+                                        Toast.makeText(context, R.string.export_queued_one, Toast.LENGTH_SHORT).show()
+                                    }
                                 },
                             )
                         } else {

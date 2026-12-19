@@ -61,7 +61,6 @@ import coil3.annotation.DelicateCoilApi
 import coil3.annotation.ExperimentalCoilApi
 import coil3.imageLoader
 import com.blazify.music.LocalDatabase
-import com.blazify.music.LocalDownloadUtil
 import com.blazify.music.LocalPlayerAwareWindowInsets
 import com.blazify.music.LocalPlayerConnection
 import com.blazify.music.R
@@ -87,7 +86,6 @@ import kotlin.math.roundToInt
 import com.blazify.music.constants.LocalMusicMinSizeKey
 import com.blazify.music.constants.LocalMusicMinDurationKey
 import com.blazify.music.utils.safeDataStoreEdit
-import com.blazify.music.utils.SongExporter
 
 @OptIn(ExperimentalCoilApi::class, ExperimentalMaterial3Api::class, DelicateCoilApi::class)
 @Composable
@@ -99,7 +97,6 @@ fun StorageSettings(
     val imageDiskCache = context.imageLoader.diskCache ?: return
     val playerCache = LocalPlayerConnection.current?.service?.playerCache ?: return
     val downloadCache = LocalPlayerConnection.current?.service?.downloadCache ?: return
-    val downloadUtil = LocalDownloadUtil.current
 
     val coroutineScope = rememberCoroutineScope()
 
@@ -525,7 +522,7 @@ fun StorageSettings(
                         title = { Text(stringResource(R.string.export_all_downloads)) },
                         description = { Text(stringResource(R.string.export_all_downloads_desc)) },
                         onClick = {
-                            SongExporter.exportAllDownloaded(context, downloadUtil, database)
+                            navController.navigate("settings/storage/export")
                         },
                     ),
                     Material3SettingsItem(

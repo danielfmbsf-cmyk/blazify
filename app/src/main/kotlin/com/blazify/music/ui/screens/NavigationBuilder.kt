@@ -512,6 +512,10 @@ fun NavGraphBuilder.navigationBuilder(
         StorageSettings(navController)
     }
 
+    composable("settings/storage/export") {
+        com.blazify.music.ui.screens.settings.ExportSongsScreen(navController)
+    }
+
     composable("settings/privacy") {
         PrivacySettings(navController)
     }

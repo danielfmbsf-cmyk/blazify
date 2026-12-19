@@ -51,6 +51,7 @@ import androidx.media3.exoplayer.offline.DownloadService
 import com.blazify.innertube.YouTube
 import com.blazify.music.LocalDatabase
 import com.blazify.music.LocalDownloadUtil
+import com.blazify.music.utils.SongExporter
 import com.blazify.music.LocalPlayerConnection
 import com.blazify.music.LocalSyncUtils
 import com.blazify.music.R
@@ -395,6 +396,38 @@ fun SelectionSongMenu(
             Material3MenuGroup(
                 items =
                     buildList {
+                        // Selected songs that are fully downloaded can be copied out as audio files.
+                        val downloadedSelection = songSelection.filter {
+                            downloadUtil.downloads.value[it.id]?.state == Download.STATE_COMPLETED
+                        }
+                        if (downloadedSelection.isNotEmpty()) {
+                            add(
+                                Material3MenuItemData(
+                                    title = { Text(text = stringResource(R.string.export_to_music_folder)) },
+                                    description = {
+                                        Text(text = stringResource(R.string.export_selection_desc, downloadedSelection.size))
+                                    },
+                                    icon = {
+                                        Icon(
+                                            painter = painterResource(R.drawable.folder),
+                                            contentDescription = null,
+                                        )
+                                    },
+                                    onClick = {
+                                        onDismiss()
+                                        val added = SongExporter.enqueue(context, downloadedSelection)
+                                        if (added > 0) {
+                                            Toast.makeText(
+                                                context,
+                                                context.getString(R.string.export_queued_many, added),
+                                                Toast.LENGTH_SHORT,
+                                            ).show()
+                                        }
+                                        clearAction()
+                                    },
+                                ),
+                            )
+                        }
                         if (!isGuest) {
                             add(
                                 Material3MenuItemData(
