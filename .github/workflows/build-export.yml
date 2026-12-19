@@ -1,0 +1,51 @@
+# Builds "Blazify Export": Blazify with the option to save downloaded songs
+# as ordinary audio files in Music/Blazify. It installs next to the original
+# Blazify (different package name), so the original app and its downloads stay.
+name: Build Blazify Export
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build-export
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # The same key every build, so a newer APK installs over the old one
+      # without losing anything.
+      - name: Signing key
+        run: |
+          mkdir -p ~/.android
+          cp app/export-signing.keystore ~/.android/debug.keystore
+
+      - name: Build APK
+        env:
+          BLAZIFY_APPLICATION_ID: com.blazify.music.export
+          BLAZIFY_APP_NAME: Blazify Export
+        run: ./gradlew :app:assembleIzzyRelease --stacktrace
+
+      - name: Rename APK
+        run: |
+          mkdir -p out
+          cp "$(ls app/build/outputs/apk/izzy/release/*.apk | head -n 1)" out/Blazify-Export.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Blazify-Export
+          path: out/Blazify-Export.apk
+          retention-days: 30

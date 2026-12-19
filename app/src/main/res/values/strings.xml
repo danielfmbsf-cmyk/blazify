@@ -343,4 +343,16 @@
     <string name="new_version_available">New version available</string>
     <string name="translation_models">Translation Models</string>
     <string name="clear_translation_models">Clear translation models</string>
+    <string name="export_to_music_folder">Save to Music folder</string>
+    <string name="export_to_music_folder_desc">Copy the audio as a file other apps can open</string>
+    <string name="export_all_downloads">Save all downloads to Music folder</string>
+    <string name="export_all_downloads_desc">Files go to Music/Blazify</string>
+    <string name="export_song_started">Saving %s…</string>
+    <string name="export_song_done">Saved to Music/Blazify</string>
+    <string name="export_song_failed">Could not save this song</string>
+    <string name="export_song_not_downloaded">This song is not fully downloaded</string>
+    <string name="export_all_started">Saving %d songs to Music/Blazify…</string>
+    <string name="export_all_done">%1$d saved to Music/Blazify, %2$d failed</string>
+    <string name="export_none">No downloaded songs yet</string>
+    <string name="export_needs_permission">Allow storage access for Blazify in Android settings</string>
 </resources>

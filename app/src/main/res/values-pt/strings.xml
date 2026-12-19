@@ -291,4 +291,16 @@
     <string name="theme_mode">Modo do tema</string>
     <string name="color_palette">Paleta de cores</string>
     <string name="use_system_colors">Usar cores do sistema</string>
+    <string name="export_to_music_folder">Salvar na pasta Música</string>
+    <string name="export_to_music_folder_desc">Copia o áudio como arquivo para abrir em outros apps</string>
+    <string name="export_all_downloads">Salvar todas as baixadas na pasta Música</string>
+    <string name="export_all_downloads_desc">Os arquivos vão para Música/Blazify</string>
+    <string name="export_song_started">Salvando %s…</string>
+    <string name="export_song_done">Salva em Música/Blazify</string>
+    <string name="export_song_failed">Não foi possível salvar esta música</string>
+    <string name="export_song_not_downloaded">Esta música não foi baixada por completo</string>
+    <string name="export_all_started">Salvando %d músicas em Música/Blazify…</string>
+    <string name="export_all_done">%1$d salvas em Música/Blazify, %2$d com erro</string>
+    <string name="export_none">Nenhuma música baixada ainda</string>
+    <string name="export_needs_permission">Permita o acesso ao armazenamento para o Blazify nas configurações do Android</string>
 </resources>

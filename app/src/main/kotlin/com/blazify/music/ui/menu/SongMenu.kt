@@ -111,6 +111,7 @@ import androidx.compose.runtime.LaunchedEffect
 import com.blazify.music.ui.component.EditLocalTagsDialog
 import com.blazify.music.db.entities.LocalTagOverride
 import com.blazify.music.utils.LocalMusic
+import com.blazify.music.utils.SongExporter
 
 @Composable
 fun SongMenu(
@@ -140,6 +141,7 @@ fun SongMenu(
     // the Cached list's ViewModel here instead started that list's work on whatever screen the
     // menu was opened from, and it kept running there after the menu closed.
     val playerCache = LocalDownloadUtil.current.playerCache
+    val downloadUtilForExport = LocalDownloadUtil.current
 
     val rotationAnimation by animateFloatAsState(
         targetValue = refetchIconDegree,
@@ -771,6 +773,25 @@ fun SongMenu(
                                 onClick = {
                                     onDismiss()
                                     playerConnection.addToQueue(song.toMediaItem())
+                                },
+                            )
+                        } else {
+                            null
+                        },
+                        // A finished download can be copied out as an ordinary audio file.
+                        if (download?.state == Download.STATE_COMPLETED) {
+                            Material3MenuItemData(
+                                title = { Text(text = stringResource(R.string.export_to_music_folder)) },
+                                description = { Text(text = stringResource(R.string.export_to_music_folder_desc)) },
+                                icon = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.folder),
+                                        contentDescription = null,
+                                    )
+                                },
+                                onClick = {
+                                    onDismiss()
+                                    SongExporter.exportSong(context, downloadUtilForExport, song)
                                 },
                             )
                         } else {
